@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#33151A">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>Paga aquí · RETO Coffee</title>
+<meta name="description" content="Datos de pago oficiales de RETO Coffee. Copia la llave Bre-B o la cuenta y paga sin errores desde la app de tu banco.">
+<meta property="og:title" content="Paga aquí · RETO Coffee">
+<meta property="og:description" content="Copia la llave Bre-B y paga desde la app de tu banco.">
+<meta property="og:image" content="https://begrowteam.github.io/reto-pagos/og.jpg"><meta property="og:url" content="https://begrowteam.github.io/reto-pagos/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#4A1F23;--vino2:#33151A;--vino3:#1E0C0F;--cafe:#3B241D;--arena:#D6B89A;--arena2:#E9D6BF;--crema:#F2E8DA;--crema2:#F8F2E8;--tinta:#1c1414}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--crema2)}
+a[href^=tel],a[x-apple-data-detectors],.num a{color:inherit!important;text-decoration:none!important;font:inherit!important;pointer-events:none}
+body{font-family:Figtree,-apple-system,Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--crema2);min-height:100vh;-webkit-font-smoothing:antialiased}
+.ic{width:20px;height:20px;flex:none}
+/* intro: el marco se dibuja, aparecen las letras y el símbolo se posa en el sello */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 38%,#5a272c 0%,var(--vino2) 55%,var(--vino3) 100%);transition:opacity .7s ease}
+#intro.fuera{opacity:0;pointer-events:none}
+#intro .cnt{display:flex;flex-direction:column;align-items:center;gap:22px;transform:translateY(-4vh)}
+#intro .marca{width:min(40vw,160px);height:auto;overflow:visible;color:var(--crema);will-change:transform}
+#intro .marca rect.mc{fill:none;stroke:var(--arena);stroke-width:6}
+#intro .marca .le{opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease}
+#intro.lleno .marca .le{opacity:1;transform:none}
+#intro .nombre{font-family:Fraunces,serif;color:var(--crema);font-size:clamp(20px,5.6vw,26px);letter-spacing:.5em;padding-left:.5em;opacity:0;transform:translateY(8px);transition:opacity 1.1s ease,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1),transform 1.1s ease}
+#intro.texto .nombre{opacity:1;letter-spacing:.3em;transform:none}
+#intro .linea{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--arena),transparent);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+#intro.texto .linea{width:min(56vw,220px)}
+#intro .lugar{font-size:10.5px;letter-spacing:.34em;color:var(--arena);opacity:0;transition:opacity 1s ease .25s;text-transform:uppercase;padding-left:.34em}
+#intro.texto .lugar{opacity:.9}
+#intro.vuela .nombre,#intro.vuela .linea,#intro.vuela .lugar{opacity:0;transition:opacity .35s ease}
+/* página */
+.hero{position:relative;background:radial-gradient(130% 100% at 50% 0%,#62292f 0%,var(--vino) 45%,var(--vino2) 100%);color:var(--crema);padding:34px 22px 92px;text-align:center;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -1px;height:70px;background:var(--crema2);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .grano{position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(135deg,transparent 0 18px,#fff 18px 19px)}
+.sello{position:relative;width:82px;height:82px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#6a2e34,#2a1013);box-shadow:0 0 0 1px rgba(214,184,154,.5),0 0 0 7px rgba(214,184,154,.10),0 14px 30px rgba(0,0,0,.35)}
+.sello svg{width:40px;height:auto;color:var(--crema)}
+body.intro .sello svg{opacity:0}
+.hero h1{position:relative;font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,7vw,32px);margin-top:6px}
+.hero p{position:relative;font-weight:300;font-size:14.5px;color:rgba(242,232,218,.85);margin-top:8px;line-height:1.5}
+.ent{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.lista .ent{opacity:1;transform:none}
+body.lista .ent.d2{transition-delay:.15s}body.lista .ent.d3{transition-delay:.25s}body.lista .ent.d4{transition-delay:.35s}body.lista .ent.d5{transition-delay:.45s}
+main{max-width:460px;margin:-66px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.tarjeta{position:relative;border-radius:22px;padding:20px 20px 18px;color:var(--crema);overflow:hidden;background:linear-gradient(135deg,#62292f 0%,var(--vino) 42%,var(--vino3) 100%);box-shadow:0 18px 40px -12px rgba(30,12,15,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.tarjeta:before{content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(214,184,154,.22),transparent 65%)}
+.tarjeta .marca-fondo{position:absolute;right:-14px;bottom:-20px;width:130px;color:rgba(255,255,255,.06)}
+.tarjeta+.tarjeta,.tarjeta+.caja,.caja+.caja{margin-top:14px}
+.mini{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--arena2);padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.mini .ic{width:14px;height:14px}
+.mini.ok{color:#8ff0bf;border-color:rgba(143,240,191,.4)}
+.etq{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--arena2);font-weight:500}
+.bco{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bco img{width:20px;height:auto;display:block}
+.pill{margin-left:auto;font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:99px;background:rgba(214,184,154,.16);color:var(--arena2);border:1px solid rgba(214,184,154,.35)}
+.num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:clamp(28px,8.6vw,36px);letter-spacing:.07em;margin:14px 0 4px;font-weight:500;white-space:nowrap}
+.sub{font-size:12.5px;color:rgba(242,232,218,.72);line-height:1.5}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:16px;padding:15px 16px;border-radius:14px;font-weight:600;font-size:15.5px;transition:transform .12s ease,background .3s ease,color .3s ease}
+.btn:active{transform:scale(.975)}
+.btn.arena{background:linear-gradient(180deg,#f0dfc8,var(--arena));color:var(--vino3);box-shadow:0 8px 18px -8px rgba(214,184,154,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.arena.ok{background:#2f9e6b;color:#fff;box-shadow:0 8px 18px -8px rgba(47,158,107,.8)}
+.datos{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:8px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.fila span{color:rgba(242,232,218,.6);font-size:12px}
+.fila b{font-weight:500}
+.caja{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -16px rgba(30,12,15,.25);border:1px solid #eadfcd}
+.caja h2{font-family:Fraunces,serif;font-weight:500;font-size:19px;color:var(--vino);margin-bottom:12px}
+.pasos{display:grid;gap:12px}
+.paso{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#3a2c2c}
+.paso i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:var(--vino);background:var(--crema);border:1px solid #e0cdb2}
+.aviso{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#3f3333}
+.aviso+.aviso{margin-top:12px;padding-top:12px;border-top:1px solid #f0e6d6}
+.aviso .ic{color:#a9805a;margin-top:1px}
+.pie{text-align:center;margin-top:26px;color:#9a8f86;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.pie svg{display:block;width:30px;margin:0 auto 10px;color:var(--vino)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--vino3);color:#fff;padding:13px 18px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:all .35s cubic-bezier(.2,.8,.2,1);z-index:60;width:max-content;max-width:calc(100vw - 32px)}
+#toast.si{opacity:1;transform:translate(-50%,0)}
+#toast .ic{color:#8ff0bf}
+@media (prefers-reduced-motion:reduce){.ent{opacity:1;transform:none;transition:none}}
+</style></head>
+<body class="intro">
+<div id="intro" aria-hidden="true"><div class="cnt">
+<svg class="marca" viewBox="61 0 193 212" xmlns="http://www.w3.org/2000/svg"><rect class="mc" x="64" y="3" width="187" height="206"/><g class="le"><g fill="currentColor"><path transform="translate(97.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H336Q410 700 467.0 671.0Q524 642 556.0 591.5Q588 541 588 474Q588 405 551.0 352.5Q514 300 454 273L616 0H461L318 248Q312 248 305.5 248.0Q299 248 292 248H213V0ZM213 373H337Q368 373 392.5 386.0Q417 399 431.5 422.0Q446 445 446 474Q446 519 413.5 547.0Q381 575 330 575H213Z"/>
+      <path transform="translate(161.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H519V575H213V416H477V294H213V125H523V0Z"/></g><g fill="currentColor"><path transform="translate(98.7600,169.0000) scale(0.088571,-0.088571)" d="M224 0V575H14V700H570V575H361V0Z"/>
+      <path transform="translate(150.9000,169.0000) scale(0.088571,-0.088571)" d="M396 -12Q290 -12 208.5 34.5Q127 81 81.0 162.5Q35 244 35 349Q35 456 81.0 537.5Q127 619 207.5 665.0Q288 711 393 711Q499 711 579.5 664.5Q660 618 706.0 536.5Q752 455 752 349Q752 244 706.5 162.5Q661 81 580.5 34.5Q500 -12 396 -12ZM396 113Q460 113 508.5 143.5Q557 174 584.5 227.0Q612 280 612 349Q612 419 584.0 472.0Q556 525 507.0 555.5Q458 586 393 586Q330 586 280.5 555.5Q231 525 203.0 472.0Q175 419 175 349Q175 280 203.0 227.0Q231 174 281.0 143.5Q331 113 396 113Z"/></g><rect x="98" y="185" width="118" height="6" fill="currentColor"/></g></svg>
+<div class="nombre">RETO COFFEE</div><div class="linea"></div><div class="lugar">Bahía 79 · Cartagena</div></div></div>
+<header class="hero"><div class="grano"></div>
+<div class="sello" id="destino"><svg class="" viewBox="61 0 193 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RETO"><rect x="64" y="3" width="187" height="206" fill="none" stroke="currentColor" stroke-width="6"/><g fill="currentColor"><path transform="translate(97.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H336Q410 700 467.0 671.0Q524 642 556.0 591.5Q588 541 588 474Q588 405 551.0 352.5Q514 300 454 273L616 0H461L318 248Q312 248 305.5 248.0Q299 248 292 248H213V0ZM213 373H337Q368 373 392.5 386.0Q417 399 431.5 422.0Q446 445 446 474Q446 519 413.5 547.0Q381 575 330 575H213Z"/>
+      <path transform="translate(161.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H519V575H213V416H477V294H213V125H523V0Z"/></g><g fill="currentColor"><path transform="translate(98.7600,169.0000) scale(0.088571,-0.088571)" d="M224 0V575H14V700H570V575H361V0Z"/>
+      <path transform="translate(150.9000,169.0000) scale(0.088571,-0.088571)" d="M396 -12Q290 -12 208.5 34.5Q127 81 81.0 162.5Q35 244 35 349Q35 456 81.0 537.5Q127 619 207.5 665.0Q288 711 393 711Q499 711 579.5 664.5Q660 618 706.0 536.5Q752 455 752 349Q752 244 706.5 162.5Q661 81 580.5 34.5Q500 -12 396 -12ZM396 113Q460 113 508.5 143.5Q557 174 584.5 227.0Q612 280 612 349Q612 419 584.0 472.0Q556 525 507.0 555.5Q458 586 393 586Q330 586 280.5 555.5Q231 525 203.0 472.0Q175 419 175 349Q175 280 203.0 227.0Q231 174 281.0 143.5Q331 113 396 113Z"/></g><rect x="98" y="185" width="118" height="6" fill="currentColor"/></svg></div>
+<h1 class="ent d2">Paga aquí</h1>
+<p class="ent d2">Toca <b>Copiar</b> y pega el dato en la app de tu banco.<br>Fácil, al instante y sin errores.</p>
+</header>
+<main>
+<section class="tarjeta ent d3">
+<svg class="marca-fondo" viewBox="61 0 193 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RETO"><rect x="64" y="3" width="187" height="206" fill="none" stroke="currentColor" stroke-width="6"/><g fill="currentColor"><path transform="translate(97.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H336Q410 700 467.0 671.0Q524 642 556.0 591.5Q588 541 588 474Q588 405 551.0 352.5Q514 300 454 273L616 0H461L318 248Q312 248 305.5 248.0Q299 248 292 248H213V0ZM213 373H337Q368 373 392.5 386.0Q417 399 431.5 422.0Q446 445 446 474Q446 519 413.5 547.0Q381 575 330 575H213Z"/>
+      <path transform="translate(161.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H519V575H213V416H477V294H213V125H523V0Z"/></g><g fill="currentColor"><path transform="translate(98.7600,169.0000) scale(0.088571,-0.088571)" d="M224 0V575H14V700H570V575H361V0Z"/>
+      <path transform="translate(150.9000,169.0000) scale(0.088571,-0.088571)" d="M396 -12Q290 -12 208.5 34.5Q127 81 81.0 162.5Q35 244 35 349Q35 456 81.0 537.5Q127 619 207.5 665.0Q288 711 393 711Q499 711 579.5 664.5Q660 618 706.0 536.5Q752 455 752 349Q752 244 706.5 162.5Q661 81 580.5 34.5Q500 -12 396 -12ZM396 113Q460 113 508.5 143.5Q557 174 584.5 227.0Q612 280 612 349Q612 419 584.0 472.0Q556 525 507.0 555.5Q458 586 393 586Q330 586 280.5 555.5Q231 525 203.0 472.0Q175 419 175 349Q175 280 203.0 227.0Q231 174 281.0 143.5Q331 113 396 113Z"/></g><rect x="98" y="185" width="118" height="6" fill="currentColor"/></svg>
+<div class="etq"><span class="bco"><img src="bancolombia.png" alt="Bancolombia"></span> Llave Bre-B<span class="pill">Desde cualquier banco</span></div>
+<div class="num">0093322370</div>
+<div class="sub">RETO COFFEE · Bancolombia</div>
+<button class="btn arena" data-copiar="0093322370" data-msg="Llave copiada: 0093322370"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar llave</button>
+<div class="datos">
+<div class="fila"><div><span>Comercio</span><br><b>RETO COFFEE</b></div></div>
+<div class="fila"><div><span>Titular</span><br><b>Andrés David Robles Lascarro</b></div></div>
+</div>
+</section>
+<section class="tarjeta ent d4">
+<svg class="marca-fondo" viewBox="61 0 193 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RETO"><rect x="64" y="3" width="187" height="206" fill="none" stroke="currentColor" stroke-width="6"/><g fill="currentColor"><path transform="translate(97.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H336Q410 700 467.0 671.0Q524 642 556.0 591.5Q588 541 588 474Q588 405 551.0 352.5Q514 300 454 273L616 0H461L318 248Q312 248 305.5 248.0Q299 248 292 248H213V0ZM213 373H337Q368 373 392.5 386.0Q417 399 431.5 422.0Q446 445 446 474Q446 519 413.5 547.0Q381 575 330 575H213Z"/>
+      <path transform="translate(161.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H519V575H213V416H477V294H213V125H523V0Z"/></g><g fill="currentColor"><path transform="translate(98.7600,169.0000) scale(0.088571,-0.088571)" d="M224 0V575H14V700H570V575H361V0Z"/>
+      <path transform="translate(150.9000,169.0000) scale(0.088571,-0.088571)" d="M396 -12Q290 -12 208.5 34.5Q127 81 81.0 162.5Q35 244 35 349Q35 456 81.0 537.5Q127 619 207.5 665.0Q288 711 393 711Q499 711 579.5 664.5Q660 618 706.0 536.5Q752 455 752 349Q752 244 706.5 162.5Q661 81 580.5 34.5Q500 -12 396 -12ZM396 113Q460 113 508.5 143.5Q557 174 584.5 227.0Q612 280 612 349Q612 419 584.0 472.0Q556 525 507.0 555.5Q458 586 393 586Q330 586 280.5 555.5Q231 525 203.0 472.0Q175 419 175 349Q175 280 203.0 227.0Q231 174 281.0 143.5Q331 113 396 113Z"/></g><rect x="98" y="185" width="118" height="6" fill="currentColor"/></svg>
+<div class="etq"><span class="bco"><img src="bancolombia.png" alt="Bancolombia"></span> Cuenta de ahorros · Bancolombia</div>
+<div class="num">495 000065 28</div>
+<div class="sub">Se copia sin espacios: 49500006528</div>
+<button class="btn arena" data-copiar="49500006528" data-msg="Cuenta copiada: 49500006528"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar número de cuenta</button>
+<div class="datos">
+<div class="fila"><div><span>Titular</span><br><b>Andrés David Robles Lascarro</b></div><button class="mini" data-copiar="Andrés David Robles Lascarro" data-msg="Titular copiado"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar</button></div>
+</div>
+</section>
+<section class="caja ent d5">
+<h2>Cómo pagar</h2>
+<div class="pasos">
+<div class="paso"><i>1</i><div>Toca <b>Copiar llave</b> o <b>Copiar número de cuenta</b>.</div></div>
+<div class="paso"><i>2</i><div>Abre la app de tu banco, elige <b>transferir</b> y pega el dato.</div></div>
+<div class="paso"><i>3</i><div>Revisa que diga <b>RETO COFFEE</b>, paga y <b>muestra el comprobante en caja</b>.</div></div>
+</div>
+</section>
+<section class="caja ent d5" style="margin-top:14px">
+<div class="aviso"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><div>También puedes escanear el <b>QR de Bancolombia</b> que está en caja.</div></div>
+<div class="aviso"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div>Estos son los únicos datos de pago oficiales de RETO Coffee. Si te dan otra cuenta, confírmala en caja.</div></div>
+</section>
+<div class="pie"><svg class="" viewBox="61 0 193 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RETO"><rect x="64" y="3" width="187" height="206" fill="none" stroke="currentColor" stroke-width="6"/><g fill="currentColor"><path transform="translate(97.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H336Q410 700 467.0 671.0Q524 642 556.0 591.5Q588 541 588 474Q588 405 551.0 352.5Q514 300 454 273L616 0H461L318 248Q312 248 305.5 248.0Q299 248 292 248H213V0ZM213 373H337Q368 373 392.5 386.0Q417 399 431.5 422.0Q446 445 446 474Q446 519 413.5 547.0Q381 575 330 575H213Z"/>
+      <path transform="translate(161.2686,94.0000) scale(0.088571,-0.088571)" d="M76 0V700H519V575H213V416H477V294H213V125H523V0Z"/></g><g fill="currentColor"><path transform="translate(98.7600,169.0000) scale(0.088571,-0.088571)" d="M224 0V575H14V700H570V575H361V0Z"/>
+      <path transform="translate(150.9000,169.0000) scale(0.088571,-0.088571)" d="M396 -12Q290 -12 208.5 34.5Q127 81 81.0 162.5Q35 244 35 349Q35 456 81.0 537.5Q127 619 207.5 665.0Q288 711 393 711Q499 711 579.5 664.5Q660 618 706.0 536.5Q752 455 752 349Q752 244 706.5 162.5Q661 81 580.5 34.5Q500 -12 396 -12ZM396 113Q460 113 508.5 143.5Q557 174 584.5 227.0Q612 280 612 349Q612 419 584.0 472.0Q556 525 507.0 555.5Q458 586 393 586Q330 586 280.5 555.5Q231 525 203.0 472.0Q175 419 175 349Q175 280 203.0 227.0Q231 174 281.0 143.5Q331 113 396 113Z"/></g><rect x="98" y="185" width="118" height="6" fill="currentColor"/></svg>RETO Coffee</div>
+</main>
+<div id="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
+<script>
+const $=s=>document.querySelector(s);
+function copiar(txt){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(txt).catch(()=>viejo(txt))}return Promise.resolve(viejo(txt))}
+function viejo(txt){const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:-100px;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99);try{document.execCommand('copy')}catch(e){}t.remove()}
+let tt;function toast(msg){const t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('si');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('si'),2600)}
+document.querySelectorAll('[data-copiar]').forEach(b=>{const orig=b.innerHTML;b.addEventListener('click',()=>{copiar(b.dataset.copiar).then(()=>{
+  b.classList.add('ok');b.innerHTML=b.classList.contains('mini')?'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Copiado':'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ¡Copiado! Pégalo en tu app';toast(b.dataset.msg||'Copiado');if(navigator.vibrate)navigator.vibrate(18);
+  setTimeout(()=>{b.classList.remove('ok');b.innerHTML=orig},2600)})})});
+(function(){
+  const intro=$('#intro');
+  const fin=()=>{document.body.classList.remove('intro');document.body.classList.add('lista');intro&&intro.remove()};
+  let vista=false;try{vista=sessionStorage.getItem('reto-intro')}catch(e){}
+  if(!intro||vista||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]sin-intro/.test(location.search)){fin();return}
+  try{sessionStorage.setItem('reto-intro','1')}catch(e){}
+  const r=intro.querySelector('rect.mc');const L=r.getTotalLength();r.style.strokeDasharray=L;r.style.strokeDashoffset=L;r.getBoundingClientRect();
+  r.style.transition='stroke-dashoffset 1.4s cubic-bezier(.55,.05,.25,1)';r.style.strokeDashoffset=0;
+  setTimeout(()=>intro.classList.add('lleno'),1100);
+  setTimeout(()=>intro.classList.add('texto'),1500);
+  setTimeout(()=>{
+    const m=intro.querySelector('.marca'),d=$('#destino svg');const a=m.getBoundingClientRect(),b=d.getBoundingClientRect();
+    const s=b.width/a.width,dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+    intro.classList.add('vuela');m.style.transition='transform .95s cubic-bezier(.65,0,.25,1)';m.style.transform=`translate(${dx}px,${dy}px) scale(${s})`;
+    r.style.transition='stroke .6s ease';r.style.stroke='#F2E8DA';
+    setTimeout(()=>{intro.style.transition='background .5s ease';intro.style.background='transparent'},420);
+    setTimeout(()=>{document.body.classList.remove('intro');document.body.classList.add('lista')},760);
+    setTimeout(()=>intro.classList.add('fuera'),930);
+    setTimeout(fin,1500);
+  },2900);
+})();
+</script>
+</body></html>
